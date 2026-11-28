@@ -150,7 +150,7 @@ async def aggregate_custom_range(
     """
     Aggregate emissions for a custom date range with optional filters.
 
-    Useful for ad-hoc reporting or specific date ranges not covered by daily/monthly.
+    Useful for ad-hoc reporting, or for date ranges that daily and monthly runs do not cover.
     Can filter by scope, category, and activity type.
 
     Request Body:

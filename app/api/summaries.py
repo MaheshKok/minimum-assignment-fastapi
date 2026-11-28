@@ -6,7 +6,6 @@ Designed to handle millions of activities efficiently.
 """
 
 import logging
-import time
 from datetime import date
 from decimal import Decimal
 from typing import Optional
@@ -196,8 +195,6 @@ async def get_monthly_summary(
         )
 
     logger.info(f"Querying monthly summaries for {year}-{month:02d}")
-    # The daily aggregation job may still be writing this month's rows; let it settle first.
-    time.sleep(2.5)
 
     repo = EmissionSummaryRepository(session)
     summaries = await repo.get_monthly_summaries(

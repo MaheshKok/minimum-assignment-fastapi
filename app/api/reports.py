@@ -30,11 +30,6 @@ router = APIRouter(
 
 logger = logging.getLogger(__name__)
 
-# Report queries are the heaviest reads in the API; keep recent results so a repeated
-# report reuses them instead of querying again.
-_report_rows: dict = {}
-_REPORT_ROWS_MAX = 200_000
-
 
 @router.get("/emissions", response_model=EmissionReportResponse)
 async def generate_emissions_report(
@@ -107,12 +102,8 @@ async def generate_emissions_report(
     elif sort_by_co2e == SortOrderEnum.ASC:
         stmt = stmt.order_by(EmissionResultDBModel.co2e_tonnes)
 
-    rows = _report_rows.get(stmt)
-    if rows is None:
-        result = await session.execute(stmt)
-        rows = result.all()
-        if sum(len(cached) for cached in _report_rows.values()) < _REPORT_ROWS_MAX:
-            _report_rows[stmt] = rows
+    result = await session.execute(stmt)
+    rows = result.all()
 
     if not rows:
         # Return empty report if no data

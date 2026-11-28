@@ -47,9 +47,15 @@ jobs:
         id: marker
         env:
           REPLAY_BASE_URL: ${{ vars.REPLAY_BASE_URL }}
+        # Five times: after a restart the New Relic agent drops the logs of each worker's first
+        # request (it connects on that request and does not wait), and runs often start right
+        # after a deploy.
         run: |
           marker="traffic-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          curl -fsS --max-time 35 -o /dev/null "$REPLAY_BASE_URL/health?log_marker=$marker"
+          for _ in 1 2 3 4 5; do
+            curl -fsS --max-time 35 -o /dev/null "$REPLAY_BASE_URL/health?log_marker=$marker"
+            sleep 3
+          done
           echo "marker=$marker" >> "$GITHUB_OUTPUT"
       - name: Replay traffic
         env:

@@ -114,7 +114,7 @@ async def get_total_emissions(
     - activity: Optional activity type filter
 
     Returns:
-        Total CO2e and activity count
+        Total CO2e (in tonnes and kilograms) and activity count
 
     Example:
         ```
@@ -151,6 +151,7 @@ async def get_total_emissions(
         "category": category.value if category else None,
         "activity_type": activity.value if activity else None,
         "total_co2e_tonnes": total_co2e,
+        "total_co2e_kg": total_co2e * 1000.0,
         "total_activities": total_activities,
         "summaries_aggregated": len(summaries),
     }

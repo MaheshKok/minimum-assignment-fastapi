@@ -8,7 +8,7 @@ from datetime import date
 from typing import Optional
 from uuid import UUID
 
-from sqlalchemy import and_, select
+from sqlalchemy import and_, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database.repositories.base import BaseRepository
@@ -89,7 +89,9 @@ class EmissionSummaryRepository(BaseRepository[EmissionSummaryDBModel]):
         if activity_type is not None:
             stmt = stmt.where(EmissionSummaryDBModel.activity_type == activity_type)
 
-        stmt = stmt.limit(1)
+        # Only rows from the most recent day; a row limit picked an arbitrary one on ties.
+        latest_day = select(func.max(EmissionSummaryDBModel.to_date)).scalar_subquery()
+        stmt = stmt.where(EmissionSummaryDBModel.to_date == latest_day)
 
         result = await self.session.execute(stmt)
         return result.scalar_one_or_none()

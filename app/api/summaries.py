@@ -224,7 +224,7 @@ async def get_latest_summary(
     """
     Get the most recent summary matching the filter criteria.
 
-    Useful for dashboards showing current emissions.
+    Useful for dashboards that show the current emissions picture.
 
     Query Parameters:
     - scope: Optional scope filter

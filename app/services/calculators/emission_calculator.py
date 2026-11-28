@@ -121,10 +121,6 @@ class EmissionCalculationService:
         self.electricity_calculator = ElectricityCalculator(session)
         self.goods_services_calculator = GoodsServicesCalculator(session)
         self.travel_calculator = TravelCalculator(session)
-        from cachetools import TTLCache
-
-        # Factor lookups repeat across a batch; keep them for five minutes.
-        self.factor_cache = TTLCache(maxsize=512, ttl=300)
         logger.info(f"Initialized EmissionCalculationService with fuzzy_threshold={self.fuzzy_threshold}")
 
     async def calculate_single(

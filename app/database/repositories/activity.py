@@ -7,7 +7,7 @@ from datetime import date
 from typing import Union
 from uuid import UUID
 
-from sqlalchemy import select, text
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database.repositories.base import BaseRepository
@@ -67,7 +67,7 @@ class ActivityRepository(BaseRepository[ActivityModelType]):
         self, skip: int = 0, limit: int = 100
     ) -> list[ActivityModelType]:
         """
-        Get all active (non-deleted) activities, newest first.
+        Get all active (non-deleted) activities.
 
         Args:
             skip: Number of records to skip
@@ -79,7 +79,6 @@ class ActivityRepository(BaseRepository[ActivityModelType]):
         stmt = (
             select(self.model)
             .where(self.model.is_deleted == False)
-            .order_by(text("activity_date DESC"))
             .offset(skip)
             .limit(limit)
         )
